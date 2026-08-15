@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CyberGuard - Password Analyzer</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="bg-glow"></div>
+  
+  <div class="container">
+    <div class="header">
+      <i class="fa-solid fa-shield-halved logo-icon"></i>
+      <h2>Password Analyzer</h2>
+      <p>Real-time security evaluation & crack-time estimation</p>
+    </div>
+
+    <!-- Input Section -->
+    <div class="input-container">
+      <input type="password" id="passwordInput" placeholder="Enter or generate password..." autocomplete="off" />
+      <button id="toggleBtn" title="Toggle Visibility"><i class="fa-solid fa-eye"></i></button>
+      <button id="copyBtn" title="Copy Password"><i class="fa-solid fa-copy"></i></button>
+    </div>
+
+    <!-- Strength Meter -->
+    <div class="meter-box">
+      <div class="meter-header">
+        <span>Strength Level: <b id="strengthLabel">None</b></span>
+        <span id="scoreLabel" class="score-badge">0 / 100</span>
+      </div>
+      <div class="meter-track">
+        <div id="meterBar" class="meter-fill"></div>
+      </div>
+    </div>
+
+    <!-- Analytics Stats Cards -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-title"><i class="fa-solid fa-clock"></i> Est. Crack Time</span>
+        <span id="crackTime" class="stat-value">Instant</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-title"><i class="fa-solid fa-key"></i> Entropy</span>
+        <span id="entropyBits" class="stat-value">0 bits</span>
+      </div>
+    </div>
+
+    <!-- Live Checklist Badges -->
+    <div class="checklist">
+      <div class="check-item" id="rule-length"><i class="fa-solid fa-circle-xmark"></i> 8+ Chars</div>
+      <div class="check-item" id="rule-upper"><i class="fa-solid fa-circle-xmark"></i> Uppercase</div>
+      <div class="check-item" id="rule-lower"><i class="fa-solid fa-circle-xmark"></i> Lowercase</div>
+      <div class="check-item" id="rule-number"><i class="fa-solid fa-circle-xmark"></i> Numbers</div>
+      <div class="check-item" id="rule-special"><i class="fa-solid fa-circle-xmark"></i> Symbols</div>
+    </div>
+
+    <!-- Password Generator Tool -->
+    <div class="generator-section">
+      <button id="generateBtn" class="btn-primary">
+        <i class="fa-solid fa-wand-magic-sparkles"></i> Generate Strong Password
+      </button>
+    </div>
+
+    <div id="feedback" class="feedback-box"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
